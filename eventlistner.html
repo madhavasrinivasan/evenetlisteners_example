@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JS Add to List with addEventListener</title>
+</head>
+<body>
+  <h2>My List</h2>
+
+  <!-- Unordered list -->
+  <ul id="myList">
+    <li>First item</li>
+    <li>Second item</li>
+  </ul>
+
+  <!-- Input + button -->
+  <input type="text" id="itemInput" placeholder="Enter new item">
+  <button id="addBtn">Add Item</button>
+
+  <script>
+   
+    const input = document.getElementById("itemInput");
+    const addBtn = document.getElementById("addBtn");
+    const list = document.getElementById("myList");
+
+    // Attach an event listener to the button
+    addBtn.addEventListener("click", () => {
+      const newItemText = input.value;
+
+      if (newItemText === "") {
+        alert("Please type something!");
+        return;
+      }
+
+      // Create a new <li> and add it to the list
+      const newLi = document.createElement("li");
+      newLi.textContent = newItemText;
+      list.appendChild(newLi);
+
+      // Clear input
+      input.value = "";
+    });
+  </script>
+</body>
+</html>

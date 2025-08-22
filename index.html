@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Listener Example</title>
+  <style>
+    #myBox {
+      width: 200px;
+      height: 200px;
+      background: lightblue;
+      border: 2px solid black;
+      margin: 50px auto;
+      text-align: center;
+      line-height: 200px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h2>Try interacting with the box below 👇</h2>
+  <div id="myBox">Hover / Click Me</div>
+
+  <script>
+    const element = document.getElementById("myBox");
+
+    document.addEventListener("keydown", e => console.log("Key down:", e.key));
+
+
+    element.addEventListener("click", () => console.log("Clicked!"));
+     element.addEventListener("dblclick", () => {
+        alert("Please type something!");
+    })
+    element.addEventListener("mousedown", () => console.log("Mouse button down"));
+    element.addEventListener("mouseup", () => console.log("Mouse button up"));
+    element.addEventListener("mousemove", () => console.log("Mouse moving"));
+    element.addEventListener("mouseenter", () => console.log("hovered"));
+    element.addEventListener("mouseleave", () => console.log("Mouse left"));
+    
+    element.addEventListener("contextmenu", (e) => {
+      e.preventDefault(); 
+      console.log("Right-clicked");
+    });
+  </script>
+</body>
+</html>
